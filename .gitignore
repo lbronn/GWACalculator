@@ -25,5 +25,8 @@ bin/
 ### VS Code ###
 .vscode/
 
+### Checks ###
+build/
+
 ### Mac OS ###
 .DS_Store
