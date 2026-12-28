@@ -3,7 +3,7 @@
     {
       "name": "compile-and-tests",
       "folder": ".",
-      "command": "javac --release 21 -Xlint:all -Werror -d build src/*.java tests/*.java && java -cp build ProgramTests"
+      "command": "rm -rf build && javac --release 21 -Xlint:all -Werror -d build src/*.java tests/*.java && java -cp build ProgramTests"
     },
     {
       "name": "secrets-betterleaks",
