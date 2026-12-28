@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "name": "compile-and-tests",
+      "folder": ".",
+      "command": "javac --release 21 -Xlint:all -Werror -d build src/*.java tests/*.java && java -cp build ProgramTests"
+    },
+    {
+      "name": "secrets-betterleaks",
+      "folder": ".",
+      "command": "betterleaks git --redact --no-banner --no-allow-signatures --include=merges --revision=HEAD ."
+    },
+    {
+      "name": "secrets-gitleaks",
+      "folder": ".",
+      "command": "gitleaks git --redact --no-banner --verbose --ignore-gitleaks-allow --log-opts=\"--remerge-diff HEAD\" ."
+    }
+  ]
+}
