@@ -1,13 +1,14 @@
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
 public class ProgramTests {
     private static final int TIME_LIMIT_SECONDS = 30;
     private static final String JAVA = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+    private static final Path OUTPUT_FILE = Path.of("build", "program-output.txt");
 
     private static final String RED = "\u001B[31m";
     private static final String GREEN = "\u001B[32m";
@@ -44,6 +45,15 @@ public class ProgramTests {
                 + "Total Grade x Total Units formula for this semester: 15.250\n"
                 + "\nYour GWA for this semester is " + GREEN + "1.525" + PLAIN + ".\n\n"
                 + MENU_THEN_EXIT),
+        new Case("the second semester is named", "1\n2\n1\n3\n1.5\n0\n",
+            MENU + "What semester is this (1 or 2)? \nCalculate GWA for Second Semester \uD83D\uDC47\n\n"
+                + "Enter total number of subjects for this semester: "
+                + RED + "Note: Please enter the unit and grade for each subject alternatively." + PLAIN + "\n"
+                + "Enter unit for subject 1: Enter grade for subject 1: "
+                + "\nTotal number of units for this semester: 3\n"
+                + "Total Grade x Total Units formula for this semester: 4.500\n"
+                + "\nYour GWA for this semester is " + GREEN + "1.500" + PLAIN + ".\n\n"
+                + MENU_THEN_EXIT),
         new Case("a year is the average of its two semesters", "2\n2021-2022\n2\n1.500\n1.750\n0\n",
             MENU + "Enter Academic Year (e.g. 2021-2022): "
                 + "How many semesters did you take for the academic year 2021-2022? "
@@ -74,10 +84,15 @@ public class ProgramTests {
             MENU + "\nYou are only allowed to enter the number of your preferred choice.\n" + GOODBYE),
         new Case("0 ends the program", "0\n", MENU_THEN_EXIT));
 
-    public static void main(String[] args) throws IOException, InterruptedException {
+    public static void main(String[] args) throws InterruptedException {
         int failures = 0;
         for (Case testCase : CASES) {
-            String problem = problemWith(testCase);
+            String problem;
+            try {
+                problem = problemWith(testCase);
+            } catch (IOException e) {
+                problem = "It could not be run to its end: " + e;
+            }
             System.out.println((problem == null ? "PASS  " : "FAIL  ") + testCase.name());
             if (problem != null) {
                 System.out.println(problem);
@@ -104,16 +119,16 @@ public class ProgramTests {
         Process process = new ProcessBuilder(JAVA, "-Duser.language=en", "-Duser.country=US", "-Dstdout.encoding=UTF-8",
             "-cp", System.getProperty("java.class.path"), "Main")
             .redirectError(ProcessBuilder.Redirect.INHERIT)
+            .redirectOutput(OUTPUT_FILE.toFile())
             .start();
-        CompletableFuture<Void> timeLimit = CompletableFuture.runAsync(process::destroyForcibly,
-            CompletableFuture.delayedExecutor(TIME_LIMIT_SECONDS, TimeUnit.SECONDS));
         try (var input = process.outputWriter(StandardCharsets.UTF_8)) {
             input.write(testCase.input());
         }
-        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-        int exitCode = process.waitFor();
+        boolean ended = process.waitFor(TIME_LIMIT_SECONDS, TimeUnit.SECONDS);
+        int exitCode = process.destroyForcibly().waitFor();
+        String output = Files.readString(OUTPUT_FILE);
 
-        if (timeLimit.isDone()) {
+        if (!ended) {
             return "It did not end within " + TIME_LIMIT_SECONDS + " seconds. Its output:\n" + output;
         }
         if (exitCode != 0) {
