@@ -24,6 +24,11 @@ public class ProgramTests {
         Enter your choice:\s""";
     private static final String GOODBYE = "Thank you for using the GWA Calculator!\n";
     private static final String MENU_THEN_EXIT = MENU + "\nExiting...\n\n" + GOODBYE;
+    private static final String ACADEMIC_YEAR_QUESTIONS = "Enter Academic Year (e.g. 2021-2022): "
+        + "How many semesters did you take for the academic year 2021-2022? ";
+    private static final String SEMESTERS_REFUSED = RED
+        + "You must have taken at least two semesters to calculate your GWA for the entire academic year.\n"
+        + PLAIN + "\n";
     private static final String COLLEGE_QUESTIONS = "What is/was your degree program (e.g. BSIT, BSCS, BSCPE)? "
         + "How many years did you spend in college? ";
     private static final String COLLEGE_YEARS_REFUSED = COLLEGE_QUESTIONS + RED
@@ -55,18 +60,15 @@ public class ProgramTests {
                 + "\nYour GWA for this semester is " + GREEN + "1.500" + PLAIN + ".\n\n"
                 + MENU_THEN_EXIT),
         new Case("a year is the average of its two semesters", "2\n2021-2022\n2\n1.500\n1.750\n0\n",
-            MENU + "Enter Academic Year (e.g. 2021-2022): "
-                + "How many semesters did you take for the academic year 2021-2022? "
-                + "Enter GWA for First Semester (3 decimal places only): "
-                + "Enter GWA for Second Semester (3 decimal places only): "
-                + "\nYour GWA for the Academic Year 2021-2022 is " + GREEN + "1.625" + PLAIN + ".\n\n"
-                + MENU_THEN_EXIT),
+            MENU + ACADEMIC_YEAR_QUESTIONS + semesterQuestions(2) + academicYearResult("1.625") + MENU_THEN_EXIT),
+        new Case("a year is the average of its three semesters", "2\n2021-2022\n3\n1.500\n1.750\n2.500\n0\n",
+            MENU + ACADEMIC_YEAR_QUESTIONS + semesterQuestions(3) + academicYearResult("1.917") + MENU_THEN_EXIT),
+        new Case("a year is the average of its four semesters", "2\n2021-2022\n4\n1.250\n1.500\n2.000\n2.750\n0\n",
+            MENU + ACADEMIC_YEAR_QUESTIONS + semesterQuestions(4) + academicYearResult("1.875") + MENU_THEN_EXIT),
         new Case("a year with one semester is refused", "2\n2021-2022\n1\n0\n",
-            MENU + "Enter Academic Year (e.g. 2021-2022): "
-                + "How many semesters did you take for the academic year 2021-2022? "
-                + RED + "You must have taken at least two semesters to calculate your GWA for the entire academic year.\n"
-                + PLAIN + "\n"
-                + MENU_THEN_EXIT),
+            MENU + ACADEMIC_YEAR_QUESTIONS + SEMESTERS_REFUSED + MENU_THEN_EXIT),
+        new Case("a year with 0 semesters is refused", "2\n2021-2022\n0\n0\n",
+            MENU + ACADEMIC_YEAR_QUESTIONS + SEMESTERS_REFUSED + MENU_THEN_EXIT),
         new Case("a degree of one year", "3\nBSIT\n1\n1.750\n0\n",
             MENU + COLLEGE_QUESTIONS + yearQuestions("First") + collegeResult("1.750") + MENU_THEN_EXIT),
         new Case("a degree of two years", "3\nBSIT\n2\n1.250\n1.500\n0\n",
@@ -100,6 +102,18 @@ public class ProgramTests {
             }
         }
         System.exit(failures == 0 ? 0 : 1);
+    }
+
+    private static String semesterQuestions(int semesters) {
+        StringBuilder questions = new StringBuilder();
+        for (int semester = 1; semester <= semesters; semester++) {
+            questions.append("Enter GWA for semester ").append(semester).append(" (3 decimal places only): ");
+        }
+        return questions.toString();
+    }
+
+    private static String academicYearResult(String gwa) {
+        return "\nYour GWA for the Academic Year 2021-2022 is " + GREEN + gwa + PLAIN + ".\n\n";
     }
 
     private static String yearQuestions(String... years) {

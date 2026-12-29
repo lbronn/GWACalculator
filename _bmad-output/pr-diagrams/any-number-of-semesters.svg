@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="Before: User enters 3 semesters, then Asks for 2 GWAs, then Adds 2 GWAs, divides by 3, then 1.500, 1.750 gives 1.083; After: User enters 3 semesters, then Asks for 3 GWAs, then Adds 3 GWAs, divides by 3, then 1.500, 1.750, 2.500 gives 1.917" font-family="Fira Sans, Arial, sans-serif" font-size="16" fill="#0b1026">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
+<rect width="960" height="320" fill="#ffffff"/>
+<text x="30" y="38" font-size="18" font-weight="700">Before</text>
+<rect x="30" y="56" width="195" height="80" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="127.5" y="92" text-anchor="middle">User enters</text>
+<text x="127.5" y="116" text-anchor="middle">3 semesters</text>
+<rect x="265" y="56" width="195" height="80" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="362.5" y="92" text-anchor="middle">Asks for</text>
+<text x="362.5" y="116" text-anchor="middle">2 GWAs</text>
+<path d="M225 96H259" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="500" y="56" width="195" height="80" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="597.5" y="92" text-anchor="middle">Adds 2 GWAs,</text>
+<text x="597.5" y="116" text-anchor="middle">divides by 3</text>
+<path d="M460 96H494" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="735" y="56" width="195" height="80" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="832.5" y="92" text-anchor="middle">1.500, 1.750</text>
+<text x="832.5" y="116" text-anchor="middle">gives 1.083</text>
+<path d="M695 96H729" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="30" y="188" font-size="18" font-weight="700">After</text>
+<rect x="30" y="206" width="195" height="80" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="127.5" y="242" text-anchor="middle">User enters</text>
+<text x="127.5" y="266" text-anchor="middle">3 semesters</text>
+<rect x="265" y="206" width="195" height="80" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="362.5" y="242" text-anchor="middle">Asks for</text>
+<text x="362.5" y="266" text-anchor="middle">3 GWAs</text>
+<path d="M225 246H259" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="500" y="206" width="195" height="80" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="597.5" y="242" text-anchor="middle">Adds 3 GWAs,</text>
+<text x="597.5" y="266" text-anchor="middle">divides by 3</text>
+<path d="M460 246H494" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="735" y="206" width="195" height="80" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="832.5" y="242" text-anchor="middle">1.500, 1.750, 2.500</text>
+<text x="832.5" y="266" text-anchor="middle">gives 1.917</text>
+<path d="M695 246H729" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+</svg>
