@@ -56,7 +56,7 @@ public class Main {
                     case 2 -> {
                         String acadYear;
                         int semesters;
-                        float gwaFirstSem, gwaSecondSem, totalGWA;
+                        float sumOfGWAs = 0, totalGWA;
 
                         out.print("Enter Academic Year (e.g. 2021-2022): ");
                         acadYear = scan.next();
@@ -68,12 +68,12 @@ public class Main {
                             break;
                         }
 
-                        out.print("Enter GWA for First Semester (3 decimal places only): ");
-                        gwaFirstSem = scan.nextFloat();
-                        out.print("Enter GWA for Second Semester (3 decimal places only): ");
-                        gwaSecondSem = scan.nextFloat();
+                        for (int i = 0; i < semesters; i++) {
+                            out.print("Enter GWA for semester " + (i + 1) + " (3 decimal places only): ");
+                            sumOfGWAs += scan.nextFloat();
+                        }
 
-                        totalGWA = (gwaFirstSem + gwaSecondSem) / semesters;
+                        totalGWA = sumOfGWAs / semesters;
                         out.println("\nYour GWA for the Academic Year " + acadYear + " is " + (greenColor + String.format("%.3f", totalGWA) + origColor) + ".\n");
 
                     }
